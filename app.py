@@ -356,7 +356,16 @@ def index():
     from flask import g as _gg
     import secrets as _sec
     _gg.csp_nonce = _sec.token_urlsafe(16)
-    return render_template("index.html", csp_nonce=_gg.csp_nonce, gsv=os.environ.get("GOOGLE_SITE_VERIFICATION", ""), site_url=_BPSS_SITE, email=_BPSS_EMAIL)
+    return render_template("index.html", csp_nonce=_gg.csp_nonce, gsv=os.environ.get("GOOGLE_SITE_VERIFICATION", ""), site_url=_BPSS_SITE, email=_BPSS_EMAIL, apk_version=_bpss_apk_version())
+
+
+def _bpss_apk_version():
+    """versionCode de la APK publicada en static/apk (0 si no se sabe)."""
+    try:
+        with open(os.path.join(app.root_path, "static", "apk", "version.txt"), encoding="ascii") as f:
+            return int(f.read().strip())
+    except (OSError, ValueError):
+        return 0
 
 
 @app.route("/health")

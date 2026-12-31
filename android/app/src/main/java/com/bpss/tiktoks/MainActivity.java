@@ -103,6 +103,17 @@ public class MainActivity extends Activity {
                 // sin uso (se mantiene vacio por compatibilidad con la web)
             }
 
+            // Version instalada, para que la web avise cuando hay una APK mas nueva
+            @JavascriptInterface
+            @SuppressWarnings("deprecation")
+            public int getVersionCode() {
+                try {
+                    return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                } catch (Exception e) {
+                    return 0;
+                }
+            }
+
             @JavascriptInterface
             public String getClipboardText() {
                 if (!onTrustedPage) return "";
