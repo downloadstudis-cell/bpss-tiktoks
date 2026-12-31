@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+downloads/
+*.log
+resumen_para_pegar.txt
+prueba_enlaces.txt
+resultado_3_enlaces.txt
+ultimo_error.txt
+estado_proyecto.txt*.bak_*
+*.bak_*
+ffmpeg_bin/
+_cloudflared/
+venv/
+*.mp4
+*.mp3
+*.bak
+respaldo_seguro_*
+downloads_v2/
+_*.txt
+diagnostico_completo.txt
+cookies.txt
+www.tiktok.com_cookies.txt
+respaldo_*
+
+# Certificados y claves privadas - NUNCA deben subirse al repo
+certs/
+ssl_local/
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Backups locales
+Backups/
+
+# Entornos y secretos
+.env
+.env.*
+*.env
+
+# Carpeta de trabajo temporal
+_bpss_work/
+_archivo_*/
+_backups/
+tmp_work/
